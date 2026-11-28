@@ -1,3 +1,4 @@
+-- Active: 1795888337912@@127.0.0.1@5432@northwind_elt
 -- CREATE DATABASE northwind_elt;
 
 CREATE SCHEMA IF NOT EXISTS bronze;
