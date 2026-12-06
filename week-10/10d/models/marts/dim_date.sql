@@ -1,0 +1,11 @@
+SELECT DISTINCT
+    TO_CHAR(order_date, 'YYYYMMDD')::INT AS date_key,
+    order_date AS full_date,
+    EXTRACT(YEAR FROM order_date)::INT AS year,
+    EXTRACT(QUARTER FROM order_date)::INT AS quarter,
+    EXTRACT(MONTH FROM order_date)::INT AS month,
+    TRIM(TO_CHAR(order_date, 'Month')) AS month_name,
+    EXTRACT(DAY FROM order_date)::INT AS day,
+    EXTRACT(ISODOW FROM order_date)::INT AS day_of_week,
+    EXTRACT(ISODOW FROM order_date) IN (6, 7) AS is_weekend
+FROM {{ ref('stg_orders') }}
