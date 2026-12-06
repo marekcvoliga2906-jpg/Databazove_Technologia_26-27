@@ -1,15 +1,29 @@
-Welcome to your new dbt project!
+# MovieLens DBT
 
-### Using the starter project
+DBT projekt transformuje zdrojové tabuľky MovieLens zo schémy `bronze` cez
+staging modely do dimenzií, faktovej tabuľky a analytických pohľadov.
 
-Try running the following commands:
-- dbt run
-- dbt test
+## Spustenie
 
+Pred spustením musia byť zdrojové tabuľky vrátane `bronze.ratings` načítané do
+databázy nastavenej v DBT profile `movielens_dbt`.
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+```text
+dbt build
+```
+
+`dbt build` vytvorí modely v schémach `silver`, `gold` a `reporting` a spustí
+definované dátové testy.
+
+## Reporty a lineage
+
+Modely v `models/reporting/` poskytujú mesačné štatistiky hodnotení, najlepšie
+hodnotené filmy a štatistiky podľa vekovej skupiny. Po úspešnom builde sú
+dostupné v schéme `reporting`.
+
+Dokumentáciu modelov a graf závislostí vygenerujete a zobrazíte príkazmi:
+
+```text
+dbt docs generate
+dbt docs serve
+```
