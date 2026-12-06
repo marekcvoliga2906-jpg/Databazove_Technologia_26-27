@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rpt_ratings_by_month
+    description: Počet a priemerné hodnotenie filmov a aktívnych používateľov podľa mesiaca.
+  - name: rpt_movie_ratings
+    description: Desať najlepšie hodnotených filmov s aspoň 100 hodnoteniami.
+  - name: rpt_ratings_by_age_group
+    description: Počet a priemerné hodnotenie filmov podľa vekovej skupiny.
