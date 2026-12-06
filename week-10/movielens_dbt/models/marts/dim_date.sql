@@ -1,6 +1,6 @@
 SELECT DISTINCT
     TO_CHAR(rated_at, 'YYYYMMDD')::INT AS date_id,
-    rated_at::DATE AS full_date,
+    rated_at::DATE AS rated_at,
     EXTRACT(YEAR FROM rated_at)::INT AS year,
     EXTRACT(QUARTER FROM rated_at)::INT AS quarter,
     EXTRACT(MONTH FROM rated_at)::INT AS month,

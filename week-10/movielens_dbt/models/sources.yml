@@ -2,12 +2,20 @@ version: 2
 
 sources:
   - name: bronze
+    description: Zdrojové MovieLens tabuľky načítané do bronze vrstvy.
     schema: bronze
     tables:
       - name: ratings
+        description: Pôvodné hodnotenia filmov vrátane používateľa a času hodnotenia.
       - name: users
+        description: Pôvodné údaje o používateľoch MovieLens.
       - name: movies
+        description: Pôvodné údaje o filmoch.
       - name: occupations
+        description: Číselník povolaní používateľov.
       - name: age_group
+        description: Číselník vekových skupín.
       - name: genres
+        description: Číselník filmových žánrov.
       - name: genres_movies
+        description: Prepojenie filmov a ich žánrov.
