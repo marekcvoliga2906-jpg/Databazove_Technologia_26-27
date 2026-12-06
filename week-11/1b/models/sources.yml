@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: amazonbooks_bronze
+    description: Surové CSV tabuľky datasetu AmazonBooks.
+    schema: amazonbooks_bronze
+    tables:
+      - name: users
+      - name: books
+      - name: ratings
+      - name: occupations
+      - name: education_levels

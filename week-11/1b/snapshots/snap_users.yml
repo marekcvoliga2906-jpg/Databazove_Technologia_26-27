@@ -1,0 +1,28 @@
+version: 2
+
+snapshots:
+  - name: snap_users
+    relation: ref('stg_users')
+    description: SCD Type 2 história zmien profilových údajov používateľov.
+    config:
+      schema: amazonbooks_history
+      unique_key: user_id
+      strategy: check
+      check_cols:
+        - first_name
+        - last_name
+        - age
+        - gender
+        - occupation_id
+        - education_id
+    columns:
+      - name: dbt_scd_id
+        data_tests: [not_null, unique]
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+      - name: dbt_valid_from
+        data_tests: [not_null]

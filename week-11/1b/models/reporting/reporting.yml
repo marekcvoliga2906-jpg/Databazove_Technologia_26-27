@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: rpt_ratings_by_month
+    columns:
+      - name: ratings_count
+        data_tests: [not_null]
+      - name: average_rating
+        data_tests: [not_null]
+  - name: rpt_ratings_by_education
+    columns:
+      - name: education_name
+        data_tests: [not_null, unique]
+      - name: ratings_count
+        data_tests: [not_null]
+  - name: rpt_top_rated_books
+    columns:
+      - name: isbn
+        data_tests: [not_null, unique]
+      - name: ratings_count
+        data_tests: [not_null]
