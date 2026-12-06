@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: Dimenzia zákazníkov v hviezdicovej schéme.
+    columns:
+      - name: customer_key
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_employee
+    description: Dimenzia zamestnancov.
+    columns:
+      - name: employee_key
+        data_tests:
+          - not_null
+          - unique
+      - name: employee_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_product
+    description: Dimenzia produktov obohatená o kategóriu a dodávateľa.
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_shipper
+    description: Dimenzia dopravcov.
+    columns:
+      - name: shipper_key
+        data_tests:
+          - not_null
+          - unique
+      - name: shipper_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_date
+    description: Kalendárna dimenzia vytvorená z dátumov objednávok.
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - unique
+      - name: full_date
+        data_tests:
+          - not_null
+          - unique
+  - name: fact_sales
+    description: Faktová tabuľka predaja na úrovni položky objednávky.
+    columns:
+      - name: sales_key
+        data_tests:
+          - not_null
+          - unique
+      - name: order_detail_id
+        data_tests:
+          - not_null
+          - unique
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: employee_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: shipper_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_shipper')
+                field: shipper_key
+      - name: quantity
+        data_tests:
+          - not_null
+      - name: total_amount
+        data_tests:
+          - not_null

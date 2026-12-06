@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_categories
+    description: Očistený číselník kategórií produktov.
+  - name: stg_customers
+    description: Očistené údaje o zákazníkoch.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_employees
+    description: Očistené údaje o zamestnancoch.
+    columns:
+      - name: employee_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_shippers
+    description: Očistený číselník dopravcov.
+  - name: stg_suppliers
+    description: Očistené údaje o dodávateľoch.
+  - name: stg_products
+    description: Očistené údaje o produktoch.
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_orders
+    description: Očistené hlavičky objednávok.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_order_details
+    description: Položky objednávok doplnené o cenu a vypočítanú sumu.
+    columns:
+      - name: order_detail_id
+        data_tests:
+          - not_null
+          - unique

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rpt_monthly_sales
+    description: Tržby, počet objednávok, predané kusy a priemerná hodnota objednávky podľa mesiaca.
+  - name: rpt_sales_by_category
+    description: Tržby, predané kusy a objednávky podľa produktovej kategórie.
+  - name: rpt_top_customers
+    description: Desať zákazníkov s najvyššími celkovými tržbami.
